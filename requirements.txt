@@ -1,0 +1,10 @@
+
+streamlit>=1.20.0
+pandas>=2.0.0
+matplotlib>=3.5.0
+langchain>=0.0.300
+langchain-experimental
+sap-ai-sdk-gen[all]>=5.4.1
+python-dotenv
+tqdm
+pydantic>=2.8.1

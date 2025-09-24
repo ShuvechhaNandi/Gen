@@ -1,0 +1,187 @@
+{
+  "fields": {
+    "orca_alert_id": {
+      "name": "Orca Alert ID",
+      "type": "string",
+      "description": "Unique identifier for the Orca security alert",
+      "pattern": "^orca-[0-9]+$",
+      "required": true,
+      "unique": true
+    },
+    "asset_name": {
+      "name": "Asset Name",
+      "type": "string",
+      "description": "Name of the cloud resource or asset that triggered the alert",
+      "required": true
+    },
+    "asset_type": {
+      "name": "Asset Type",
+      "type": "string",
+      "description": "Cloud service type of the asset across multiple cloud providers",
+      "examples": [
+        "AwsIamRole",
+        "AwsElasticSearch", 
+        "AwsCloudFront",
+        "AwsUser",
+        "AzureStorageAccount",
+        "GcpIamServiceAccountKey",
+        "vm",
+        "asg"
+      ],
+      "required": true
+    },
+    "description": {
+      "name": "Description",
+      "type": "string",
+      "description": "Security rule identifier code following naming convention",
+      "pattern": "^[0-9]+_[0-9]+_[a-z_]+_v[0-9]+$",
+      "required": true
+    },
+    "details": {
+      "name": "Details",
+      "type": "string",
+      "description": "Detailed security alert description with rule number, explanation, and documentation link",
+      "structure": {
+        "format": "[Rule Number] - [Description]\n\nSGS Wiki Link: [URL]",
+        "components": [
+          "Security rule number",
+          "Human-readable security requirement description", 
+          "Documentation URL"
+        ]
+      },
+      "required": true
+    },
+    "alert_creation_date": {
+      "name": "Alert Creation Date",
+      "type": "datetime",
+      "description": "Timestamp when the Orca security alert was first created",
+      "format": "YYYY-MM-DD HH:MM:SS",
+      "timezone": "UTC",
+      "required": true
+    },
+    "risk_level": {
+      "name": "Risk Level",
+      "type": "string",
+      "description": "Security risk severity level assigned by Orca Security platform",
+      "enum": ["low", "medium", "high", "critical"],
+      "required": true
+    },
+    "vendor_id": {
+      "name": "Vendor ID", 
+      "type": "string",
+      "description": "Cloud provider specific resource identifier (ARN for AWS, Resource Path for Azure, etc.)",
+      "formats": {
+        "AWS_ARN": "arn:aws:service:region:account:resource",
+        "Azure_Resource_Path": "/subscriptions/{id}/resourceGroups/{rg}/providers/{provider}/{resource}",
+        "GCP_Resource_Path": "projects/{project}/zones/{zone}/instances/{instance}"
+      },
+      "required": true
+    },
+    "account_details": {
+      "name": "Account Details",
+      "type": "string",
+      "description": "Management portal URL for the cloud account",
+      "format": "url",
+      "required": true
+    },
+    "environment": {
+      "name": "Environment",
+      "type": "string",
+      "description": "Environment classification of the cloud asset",
+      "enum": ["PROD", "QA", "DEV", "STAGING", "TEST"],
+      "required": true
+    },
+    "cloud_account_id": {
+      "name": "Cloud Account ID",
+      "type": "string",
+      "description": "Cloud provider specific account identifier",
+      "formats": {
+        "AWS": "12-digit numeric account ID",
+        "Azure": "UUID subscription ID",
+        "GCP": "Project ID or number"
+      },
+      "required": true
+    },
+    "account_provider": {
+      "name": "Account Provider",
+      "type": "string", 
+      "description": "Cloud service provider hosting the asset",
+      "enum": ["AWS", "AZR", "GCP", "Azure"],
+      "full_names": {
+        "AWS": "Amazon Web Services",
+        "AZR": "Microsoft Azure", 
+        "Azure": "Microsoft Azure",
+        "GCP": "Google Cloud Platform"
+      },
+      "required": true
+    },
+    "account_name": {
+      "name": "Account Name",
+      "type": "string",
+      "description": "Internal naming convention for the cloud account",
+      "required": true
+    },
+    "tru_i_number": {
+      "name": "TRU I NUMBER",
+      "type": "string",
+      "description": "Employee identifier (I-Number for internal, D-Number for external)",
+      "pattern": "^[ID][0-9]+$",
+      "required": true
+    },
+    "tru_mail": {
+      "name": "TRU MAIL",
+      "type": "string",
+      "description": "Employee email address responsible for the asset",
+      "format": "email",
+      "required": true
+    },
+    "asset_group": {
+      "name": "Asset Group",
+      "type": "string",
+      "description": "Business unit or team grouping for asset management and responsibility",
+      "required": true
+    },
+    "mpt_status": {
+      "name": "MPT Status",
+      "type": "string",
+      "description": "Management Process Tracking status for security alert resolution workflow",
+      "enum": [
+        "Within MPT",
+        "Outside MPT", 
+        "Resolved",
+        "Closed",
+        "Escalated"
+      ],
+      "required": true
+    },
+    "days_to_resolve": {
+      "name": "Days to Resolve",
+      "type": "integer",
+      "description": "Number of calendar days allocated or remaining to resolve the security alert",
+      "minimum": 0,
+      "required": true
+    },
+    "last_date_to_resolve": {
+      "name": "Last Date to Resolve",
+      "type": "date",
+      "description": "Final deadline date for resolving the security alert to maintain compliance",
+      "format": "YYYY-MM-DD",
+      "required": true
+    }
+  },
+  "metadata": {
+    "version": "2.0",
+    "description": "Dynamic schema for Orca Security Alert tracking system",
+    "created_date": "2025-09-23",
+    "context": "Multi-cloud security compliance tracking system",
+    "total_fields": 19,
+    "scope": "Supports AWS, Azure, and GCP resources with unified tracking methodology"
+  },
+  "business_rules": {
+    "alert_lifecycle": "Alerts progress from creation through MPT tracking to resolution within allocated timeframe",
+    "responsibility_model": "Each alert has a designated employee (TRU I NUMBER/MAIL) and business unit (Asset Group)",
+    "compliance_timeline": "Resolution must occur before Last Date to Resolve to maintain security compliance",
+    "escalation_trigger": "Alerts approaching deadline require escalation through MPT process",
+    "multi_cloud_scope": "System covers multiple cloud providers with unified tracking methodology"
+  }
+}
